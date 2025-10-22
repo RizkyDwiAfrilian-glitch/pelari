@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kyqi music</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #ffffff;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #facc15;
+      margin-bottom: 5px;
+    }
+
+    .musician {
+      width: 240px;
+      height: 240px;
+      background: url("rizky.jpg") no-repeat center/contain;
+      animation: playMusic 1.2s infinite alternate ease-in-out;
+      margin-top: 20px;
+    }
+
+    @keyframes playMusic {
+      from { transform: scale(1) rotate(0deg); }
+      to { transform: scale(1.05) rotate(3deg); }
+    }
+
+    audio {
+      margin-top: 25px;
+      width: 80%;
+    }
+
+    button {
+      background: #f59e0b;
+      border: none;
+      padding: 12px 20px;
+      margin-top: 20px;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #fbbf24;
+      transform: scale(1.05);
+    }
+
+    .coin-display {
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #fbbf24;
+    }
+
+    .coin-effect {
+      position: absolute;
+      font-size: 24px;
+      color: gold;
+      animation: flyUp 1s ease-out forwards;
+    }
+
+    @keyframes flyUp {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-100px) scale(1.5); }
+    }
+
+    .footer {
+      margin-top: 35px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎸kyqi musical 🎶</h1>
+  <p>cuma kita yang nyampe!</p>
+
+  <!-- Gambar orang main musik -->
+  <div class="musician">
+  </div>
+
+  <!-- Pemutar musik -->
+  <audio id="musicPlayer" controls>
+    <source src="wwd.mp3juice.blog - Hindia - everything u are (320 KBps).mp3" type="audio/mpeg">
+    Browser kamu tidak mendukung pemutar musik.
+  </audio>
+
+  <!-- Tombol donasi -->ss
+  <button id="donateBtn">💰 Kirim 10 Koin</button>
+
+  <!-- Tampilan jumlah koin -->
+  <div class="coin-display">Total Donasi: <span id="coinCount">0</span> 🪙</div>
+
+  <div class="footer">
+    <p>Semua koin hanyalah simulasi virtual — bukan uang asli 💡</p>
+    <a href="https://wa.me/6282132954989">mau ganti lagu Wa Admin</a>
+  </div>
+
+  <script>
+    const donateBtn = document.getElementById('donateBtn');
+    const coinCount = document.getElementById('coinCount');
+    let totalCoin = 0;
+
+    donateBtn.addEventListener('click', () => {
+      // Tambah koin 10 setiap klik
+      totalCoin += 10;
+      coinCount.textContent = totalCoin;
+
+      // Efek animasi koin muncul
+      const coin = document.createElement('div');
+      coin.textContent = '+10 🪙';
+      coin.classList.add('coin-effect');
+      document.body.appendChild(coin);
+
+      // Posisi acak agar seru
+      coin.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+      coin.style.top = (window.innerHeight - 150) + 'px';
+
+      // Hapus setelah animasi selesai
+      setTimeout(() => coin.remove(), 1000);
+    });
+  </script>
+
+</body>
+</html>
